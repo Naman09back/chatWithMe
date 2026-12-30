@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/chatwithme
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [default, database]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    networks: [database]
+    volumes:
+      - chat_data:/data/db
+    healthcheck:
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+networks:
+  database:
+    internal: true
+volumes:
+  chat_data: {}

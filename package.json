@@ -1,0 +1,49 @@
+{
+  "name": "chatwithme",
+  "version": "1.0.0",
+  "description": "Real-time team chat with tenant-scoped channels, presence and private attachments",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "demo": "npm run build && node server/demo.js",
+    "test:browser": "npm run build && node tests/browser.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Naman09back/chatWithMe.git"
+  },
+  "keywords": [],
+  "author": "Naman09back",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Naman09back/chatWithMe/issues"
+  },
+  "homepage": "https://github.com/Naman09back/chatWithMe#readme",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1199.0",
+    "@aws-sdk/s3-request-presigner": "^3.1199.0",
+    "@dicebear/core": "^9.4.3",
+    "@dicebear/notionists": "^9.4.3",
+    "@fontsource-variable/inter": "^6.0.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.97.0",
+    "mongodb": "^8.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
